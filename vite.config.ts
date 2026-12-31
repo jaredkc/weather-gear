@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { reactRouter } from "@react-router/dev/vite";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 
 // Architect serves static files from this path, see @static in app.arc.
@@ -43,7 +44,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
     build: {
       rollupOptions: isSsrBuild ? { input: "./server.ts" } : undefined,
     },
-    plugins: [staticPath(), noEmptyChunks(), reactRouter()],
+    plugins: [staticPath(), noEmptyChunks(), tailwindcss(), reactRouter()],
     resolve: {
       alias: { "~": fileURLToPath(new URL("./app", import.meta.url)) },
     },

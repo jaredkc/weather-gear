@@ -25,7 +25,7 @@ type Props = {
   size?: number;
 }
 
-export function WeatherIcons({icon, size = 60}: Props): JSX.Element {
+export function WeatherIcons({icon, size = 60}: Props): React.JSX.Element {
   let iconSvg;
   switch (icon) {
     default:

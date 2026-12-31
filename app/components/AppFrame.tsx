@@ -16,7 +16,7 @@ export const AppFrame = ({ children, sport }: Props) => {
 
   return (
     <div className="px-4" data-component="AppFrame">
-      <div className="flex flex-col max-w-sm mx-auto min-h-[100svh]">
+      <div className="flex flex-col max-w-sm mx-auto min-h-svh">
         <header className="flex items-center justify-between h-20 text-white">
           {location.pathname !== "/" ? (
             <Link
@@ -69,7 +69,7 @@ function Loading() {
 
   return (
     <div
-      className="fixed top-0 left-0 w-full h-0.5 origin-left transition duration-300 bg-gradient-to-r from-cyan-400 to-indigo-400"
+      className="fixed top-0 left-0 w-full h-0.5 origin-left transition duration-300 bg-linear-to-r from-cyan-400 to-indigo-400"
       style={{ transform: `scaleX(${width})` }}
     >
       <span className="sr-only">Loading...</span>

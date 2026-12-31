@@ -41,7 +41,7 @@ export const LocationCard = ({ location, highlight }: Props) => {
               <span>{Math.round(temp.min)}°</span>
               <div
                 className={clsx(
-                  "w-10 h-1 bg-cyan-400 rounded-full min-w-6 bg-gradient-to-r mr-px",
+                  "w-10 h-1 bg-cyan-400 rounded-full min-w-6 bg-linear-to-r mr-px",
                   `from-${tempColor(temp.min)}-500`,
                   `to-${tempColor(temp.max)}-500`,
                 )}
