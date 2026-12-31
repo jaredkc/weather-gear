@@ -81,7 +81,9 @@ export default function Index() {
             />
           </Form>
         </div>
-        {locationSearch && <ListSearchLocations locations={locationSearch} />}
+        {locationSearch && (
+          <ListSearchLocations sport={sport} locations={locationSearch} />
+        )}
       </Card>
     </div>
   );
@@ -144,7 +146,13 @@ function ListLocationCards({
   );
 }
 
-function ListSearchLocations({ locations }: { locations: WeatherLocation[] }) {
+function ListSearchLocations({
+  sport,
+  locations,
+}: {
+  sport: UserSport;
+  locations: WeatherLocation[];
+}) {
   return (
     <ul className="pb-3 text-sm">
       {locations.length === 0 && (
@@ -153,7 +161,7 @@ function ListSearchLocations({ locations }: { locations: WeatherLocation[] }) {
       {locations.map(({ name, lat, lon, state }, index) => (
         <li key={index}>
           <Link
-            to={`/cycling/${slugify(name)}?lat=${lat.toFixed(
+            to={`/${sport}/${slugify(name)}?lat=${lat.toFixed(
               4,
             )}&lon=${lon.toFixed(4)}`}
             className="block px-4 py-3"

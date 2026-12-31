@@ -99,7 +99,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export default function CyclingIndex() {
-  const { forecast, gear, userLocation } = useLoaderData<typeof loader>();
+  const { sport, forecast, gear, userLocation } = useLoaderData<typeof loader>();
   const fetcher = useFetcher();
 
   const [gearList, setGearList] = useState(gear);
@@ -107,7 +107,9 @@ export default function CyclingIndex() {
 
   const handleActiveHour = (temp: number, index: number) => {
     setActiveHour(index);
-    setGearList(gearForTemp(cyclingGear, temp));
+    setGearList(
+      gearForTemp(sport === "cycling" ? cyclingGear : runningGear, temp),
+    );
   };
 
   return (
