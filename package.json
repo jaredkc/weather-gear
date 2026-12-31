@@ -14,7 +14,7 @@
   "prettier": {},
   "dependencies": {
     "@architect/architect": "^12.0.2",
-    "@react-router/architect": "7.18.8",
+    "@react-router/architect": "8.5.5",
     "@react-router/node": "7.18.8",
     "clsx": "^2.0.0",
     "isbot": "^5.2.11",
