@@ -8,6 +8,13 @@ import { coordLocations } from "~/openweathermap/openweathermap-utils.server";
 export const loader = async ({ params, request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
   const sport = params.sport;
+
+  // Only redirect to known sports, params are user input and could otherwise
+  // send the user to another site, e.g. "/%2Fexample.com/geolocation".
+  if (sport !== "cycling" && sport !== "running") {
+    throw new Response(null, { status: 404, statusText: "Not Found" });
+  }
+
   const lat = url.searchParams.get("lat");
   const lon = url.searchParams.get("lon");
 
@@ -18,5 +25,8 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
 
   if ("cod" in locations) throw new Error(locations.message);
 
-  return redirect(`/${sport}/${locations[0].name}?lat=${lat}&lon=${lon}`);
+  const name = encodeURIComponent(locations[0].name);
+  const search = new URLSearchParams({ lat, lon });
+
+  return redirect(`/${sport}/${name}?${search}`);
 };
