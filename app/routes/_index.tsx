@@ -66,7 +66,7 @@ export default function Index() {
             <button
               type="submit"
               title="Search city or zip code"
-              className="flex items-center justify-center w-10 transition-opacity rounded-sm opacity-75 focus:opacity-100 hover:opacity-100 transition-fast"
+              className="flex items-center justify-center w-10 transition-opacity rounded-xs opacity-75 focus:opacity-100 hover:opacity-100 transition-fast"
             >
               <IconSearch />
               <span className="sr-only">Search</span>
@@ -77,7 +77,7 @@ export default function Index() {
               placeholder="Search city or zip"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="flex-1 py-2 pr-4 bg-transparent rounded-lg focus:outline-none"
+              className="flex-1 py-2 pr-4 bg-transparent rounded-lg focus:outline-hidden"
             />
           </Form>
         </div>

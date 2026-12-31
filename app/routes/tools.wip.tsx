@@ -37,7 +37,7 @@ export default function Wip() {
     <div>
       <h1 className="text-2xl text-center">Work-in-progress</h1>
 
-      <div className="relative inline-flex items-center gap-2 px-3 py-1.5 border border-slate-800 bg-opacity-50 rounded-lg bg-slate-900">
+      <div className="relative inline-flex items-center gap-2 px-3 py-1.5 border border-slate-800 rounded-lg bg-slate-900/50">
         <div className="w-5 h-5 shrink-0">
           {sport === "cycling" ? <IconBike /> : <IconRun />}
         </div>
