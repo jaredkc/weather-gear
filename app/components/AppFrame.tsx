@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigation } from "@remix-run/react";
+import { Link, useLocation, useNavigation } from "react-router";
 import { WeatherGearLogo } from "./WeatherGearLogo";
 import { IconChevron } from "./icons";
 import { useEffect, useState } from "react";
@@ -39,7 +39,7 @@ export const AppFrame = ({ children, sport }: Props) => {
             <Link to="/manual" className="hover:text-slate-300">Manual Mode</Link>
             <Link to="/about" className="hover:text-slate-300">About</Link>
           </div>
-          <span>Updated 04.29.2026</span>
+          <span>Updated 12.31.2026</span>
         </footer>
       </div>
       {navigation.state !== "idle" && <Loading />}

@@ -1,8 +1,4 @@
-import React from "react";
-
-interface Props extends React.SVGProps<SVGSVGElement> {}
-
-export function WeatherGearLogo( props: Props) {
+export function WeatherGearLogo() {
   return (
     <div className="w-36" data-component="WeatherGearLogo">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 21" width="200" height="21">

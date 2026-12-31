@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 import type { UserSport } from "~/models/user-location.server";
 import { IconLocation } from "./icons";

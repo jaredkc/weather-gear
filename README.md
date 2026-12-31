@@ -24,16 +24,25 @@ Relevant docs:
   - API Request by Latitude and Longitude
     - `https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}`
 
-## Remix Grunge Stack
+## Local development
 
-Learn more about [Remix Stacks](https://remix.run/stacks).
+Copy `.env.example` to `.env` and fill in the values, then:
 
+```sh
+npm install
+npm run dev
 ```
-npx create-remix@latest --template remix-run/grunge-stack
+
+`npm run dev` runs the Vite dev server at http://localhost:3333. To run the production build in the Architect sandbox, as it runs on AWS:
+
+```sh
+npm run build
+npm start
 ```
 
 ## What's in the stack
 
+- [React Router](https://reactrouter.com/) in framework mode, built with [Vite](https://vite.dev). Originally created from the Remix Grunge Stack.
 - [AWS deployment](https://aws.com) with [Architect](https://arc.codes/)
 - [GitHub Actions](https://github.com/features/actions) for deploy on merge to production and staging environments
 - Styling with [Tailwind](https://tailwindcss.com/)
@@ -42,17 +51,13 @@ npx create-remix@latest --template remix-run/grunge-stack
 - Linting with [ESLint](https://eslint.org)
 - Static Types with [TypeScript](https://typescriptlang.org)
 
-## Upgrade Remix
+## Upgrade React Router
 
-A CLI utility to update/list all of your Remix dependencies together.
-
-```sh
-npx upgrade-remix
-```
+Keep `react-router` and all `@react-router/*` packages on the same version.
 
 ## Deployment
 
-This Remix Stack comes with two GitHub Actions that handle automatically deploying your app to production and staging environments. By default, Arc will deploy to the `us-west-2` region, if you wish to deploy to a different region, you'll need to change your [`app.arc`](https://arc.codes/docs/en/reference/project-manifest/aws)
+This project uses GitHub Actions to handle automatically deploying your app to production and staging environments. By default, Arc will deploy to the `us-west-2` region, if you wish to deploy to a different region, you'll need to change your [`app.arc`](https://arc.codes/docs/en/reference/project-manifest/aws)
 
 Prior to your first deployment, you'll need to do a few things:
 

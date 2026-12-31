@@ -1,9 +1,7 @@
 import {
-  json,
-  type LoaderFunctionArgs,
   type MetaFunction,
-} from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
+  useLoaderData,
+} from "react-router";
 import { useState } from "react";
 import { Card } from "~/components/Card";
 import { GearList } from "~/components/GearList";
@@ -23,11 +21,11 @@ export const meta: MetaFunction = () => [
   },
 ];
 
-export const loader = async ({ params, request }: LoaderFunctionArgs) => {
+export const loader = async () => {
   const temp = 65;
   const gear = gearForTemp(cyclingGear, temp);
 
-  return json({ gear, temp });
+  return { gear, temp };
 };
 
 export default function Index() {

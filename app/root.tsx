@@ -1,14 +1,9 @@
-import { cssBundleHref } from "@remix-run/css-bundle";
-import type {
-  ErrorResponse,
-  LinksFunction,
-  LoaderFunctionArgs,
-  MetaFunction,
-} from "@remix-run/node";
-import { json } from "@remix-run/node";
 import {
+  type ErrorResponse,
+  type LinksFunction,
+  type LoaderFunctionArgs,
+  type MetaFunction,
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -16,11 +11,11 @@ import {
   isRouteErrorResponse,
   useLoaderData,
   useRouteError,
-} from "@remix-run/react";
+} from "react-router";
 // import { useEffect } from "react";
 import { getUsersPreference } from "~/session.server";
-import appStyles from "~/styles/app.css";
-import twStyles from "~/styles/tailwind.css";
+import appStyles from "~/styles/app.css?url";
+import twStyles from "~/styles/tailwind.css?url";
 import { AppFrame } from "./components/AppFrame";
 
 // import clarityPkg from "react-microsoft-clarity";
@@ -53,7 +48,6 @@ export const links: LinksFunction = () => [
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300&family=Roboto:wght@300;400&display=swap",
   },
-  ...(cssBundleHref ? [{ rel: "stylesheet", href: cssBundleHref }] : []),
 ];
 
 export const meta: MetaFunction = () => {
@@ -73,7 +67,7 @@ export const meta: MetaFunction = () => {
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const usersPreference = await getUsersPreference(request);
-  return json({ usersPreference });
+  return { usersPreference };
 };
 
 export default function App() {
@@ -115,7 +109,6 @@ export default function App() {
         </div>
         <ScrollRestoration />
         <Scripts />
-        <LiveReload />
       </body>
     </html>
   );
@@ -136,7 +129,7 @@ export function ErrorBoundary() {
   }
 
   return (
-    <html className="h-full bg-slate-900">
+    <html lang="en" className="h-full bg-slate-900">
       <head>
         <title>Oh snap!</title>
         <Meta />
