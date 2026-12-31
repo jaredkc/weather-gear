@@ -15,7 +15,6 @@ import {
 // import { useEffect } from "react";
 import { getUsersPreference } from "~/session.server";
 import appStyles from "~/styles/app.css?url";
-import twStyles from "~/styles/tailwind.css?url";
 import { AppFrame } from "./components/AppFrame";
 
 // import clarityPkg from "react-microsoft-clarity";
@@ -36,7 +35,6 @@ export const links: LinksFunction = () => [
     href: "/_static/site.webmanifest",
     crossOrigin: "use-credentials",
   },
-  { rel: "stylesheet", href: twStyles },
   { rel: "stylesheet", href: appStyles },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -50,9 +48,9 @@ export const links: LinksFunction = () => [
   },
 ];
 
-export const meta: MetaFunction = () => {
+export const meta: MetaFunction = ({ error }) => {
   return [
-    { title: "What to wear while cycling and running" },
+    { title: error ? "Oh snap!" : "What to wear while cycling and running" },
     {
       name: "description",
       content:
@@ -131,12 +129,11 @@ export function ErrorBoundary() {
   return (
     <html lang="en" className="h-full bg-slate-900">
       <head>
-        <title>Oh snap!</title>
         <Meta />
         <Links />
       </head>
       <body className="h-full text-slate-300">
-        <div className="flex flex-col mx-auto min-h-[100svh] text-center justify-center max-w-96">
+        <div className="flex flex-col mx-auto min-h-svh text-center justify-center max-w-96">
           {errorContent}
         </div>
         <div className="overflow-hidden">
