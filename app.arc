@@ -12,10 +12,7 @@ timeout 15
 @http
 /*
   method any
-  src server
-
-@plugins
-plugin-remix
-  src plugin-remix.js
+  src build/server
 
 @static
+folder build/client

@@ -1,17 +1,17 @@
 import {
-  json,
   type LoaderFunctionArgs,
   type MetaFunction,
-} from "@remix-run/node";
-import { useFetcher, useLoaderData } from "@remix-run/react";
+  useFetcher,
+  useLoaderData,
+} from "react-router";
 import { IconBike, IconRun } from "~/components/icons";
 import { getUsersPreference } from "~/session.server";
 
 export const meta: MetaFunction = () => [{ title: "Work-in-progress" }];
 
-export const loader = async ({ params, request }: LoaderFunctionArgs) => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
   const usersPreference = await getUsersPreference(request);
-  return json({ usersPreference });
+  return { usersPreference };
 };
 
 export default function Wip() {

@@ -1,7 +1,7 @@
 node_modules
 
-/server/index.js
-/public/build
+/build
+/.react-router
 preferences.arc
 sam.json
 sam.yaml

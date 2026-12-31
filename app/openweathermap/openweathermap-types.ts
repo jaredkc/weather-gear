@@ -121,7 +121,7 @@ export interface Alert {
   start: number;
   end: number;
   description: string;
-  tags: any[];
+  tags: string[];
 }
 
 /**

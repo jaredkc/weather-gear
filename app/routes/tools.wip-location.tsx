@@ -1,9 +1,7 @@
 import {
-  json,
-  type LoaderFunctionArgs,
   type MetaFunction,
-} from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
+  useLoaderData,
+} from "react-router";
 import clsx from "clsx";
 import { useState } from "react";
 import { Card } from "~/components/Card";
@@ -19,14 +17,14 @@ export const meta: MetaFunction = () => [
   { title: "Work in progress location view" },
 ];
 
-export const loader = async ({ params, request }: LoaderFunctionArgs) => {
+export const loader = async () => {
   const forecast = sampleOneCall;
   const location = sampleGeocoding;
 
   const gear = gearForTemp(cyclingGear, forecast.hourly[0].temp);
   const userLocation = forecastToUserLocation(location[0].name, forecast);
 
-  return json({ forecast, gear, userLocation });
+  return { forecast, gear, userLocation };
 };
 
 export default function WipLocation() {

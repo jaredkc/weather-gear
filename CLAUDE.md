@@ -1,4 +1,4 @@
 - Merges to `main` deploy to production; merges to `dev` deploy to staging.
 - Keep the OpenWeatherMap API key in the `.env` file.
-- Update Remix dependencies together with `npx upgrade-remix`.
+- Keep `react-router` and all `@react-router/*` packages on the same version.
 - Mock third-party HTTP resources in `mocks/` for local development and tests.

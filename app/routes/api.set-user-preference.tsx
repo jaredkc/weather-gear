@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs, json } from "@remix-run/node";
+import { type ActionFunctionArgs, data } from "react-router";
 import invariant from "tiny-invariant";
 import { commitSession, getSession } from "~/session.server";
 
@@ -15,7 +15,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   session.set("sport", sport);
   session.set("clientDate", clientDate);
 
-  return json(
+  return data(
     { sport, clientDate },
     {
       headers: {

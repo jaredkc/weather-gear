@@ -1,11 +1,8 @@
-import { createRequestHandler } from "@remix-run/architect";
-import * as build from "@remix-run/dev/server-build";
-
-if (process.env.NODE_ENV !== "production") {
-  require("./mocks");
-}
+import { createRequestHandler } from "@react-router/architect";
+import * as build from "virtual:react-router/server-build";
 
 export const handler = createRequestHandler({
   build,
-  mode: process.env.NODE_ENV,
+  // NODE_ENV isn't set on Lambda, so use the mode the app was built with.
+  mode: import.meta.env.MODE,
 });
