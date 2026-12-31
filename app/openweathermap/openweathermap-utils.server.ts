@@ -62,7 +62,7 @@ export const coordLocations = async (
 export const getForecast = async (
   location: Coord,
 ): Promise<Forecast | OpenWeatherError> => {
-  let url = `${openWeatherApiUrl}/data/3.0/onecall?&lat=${location.lat}&lon=${location.lon}&exclude=current,minutely,alerts&appid=${openWeatherApiKey}&units=imperial`;
+  const url = `${openWeatherApiUrl}/data/3.0/onecall?&lat=${location.lat}&lon=${location.lon}&exclude=current,minutely,alerts&appid=${openWeatherApiKey}&units=imperial`;
 
   const response = await fetch(url);
   const data = await response.json();

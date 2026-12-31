@@ -1,15 +1,12 @@
 import {
-  json,
   type ActionFunctionArgs,
   type LoaderFunctionArgs,
-} from "@remix-run/node";
-import {
   Form,
   Link,
   useActionData,
   useLoaderData,
   useSubmit,
-} from "@remix-run/react";
+} from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { Card } from "~/components/Card";
 import { GeoLocation } from "~/components/GeoLocation";
@@ -21,11 +18,11 @@ import { searchLocations } from "~/openweathermap/openweathermap-utils.server";
 import { getUsersLocations, getUsersPreference } from "~/session.server";
 import { slugify } from "~/utils";
 
-export const loader = async ({ params, request }: LoaderFunctionArgs) => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
   const usersLocations = await getUsersLocations(request);
   const usersPreference = await getUsersPreference(request);
 
-  return json({ usersLocations, usersPreference });
+  return { usersLocations, usersPreference };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -36,7 +33,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   // TODO: handle this error better
   if ("cod" in locationSearch) throw new Error(locationSearch.message);
 
-  return json(locationSearch);
+  return locationSearch;
 };
 
 export default function Index() {

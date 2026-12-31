@@ -1,11 +1,12 @@
 import {
-  json,
+  data,
   type LoaderFunctionArgs,
   type MetaFunction,
   type ActionFunctionArgs,
   redirect,
-} from "@remix-run/node";
-import { useLoaderData, useFetcher } from "@remix-run/react";
+  useLoaderData,
+  useFetcher,
+} from "react-router";
 import clsx from "clsx";
 import { useState } from "react";
 import invariant from "tiny-invariant";
@@ -64,7 +65,7 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
   const updatedLocations = updateUserLocations(locations, userLocation);
   session.set("locations", updatedLocations);
 
-  return json(
+  return data(
     { sport, forecast, gear, userLocation },
     {
       headers: {

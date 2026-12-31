@@ -68,9 +68,11 @@ export function updateUserLocations(
 
   // Update or add location
   const locationIndex = locations.findIndex((l) => l.id === location.id);
-  locationIndex !== -1
-    ? (locations[locationIndex] = location)
-    : locations.unshift(location);
+  if (locationIndex !== -1) {
+    locations[locationIndex] = location;
+  } else {
+    locations.unshift(location);
+  }
   // Sort by dt (date/time)
   locations = locations.sort((a, b) => b.dt - a.dt);
   // Limit to 5 locations

@@ -1,4 +1,4 @@
-import { useFetcher } from "@remix-run/react";
+import { useFetcher } from "react-router";
 import { IconBike, IconRun } from "~/components/icons";
 import { type UserSport } from "~/models/user-location.server";
 

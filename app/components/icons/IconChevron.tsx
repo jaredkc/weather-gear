@@ -1,6 +1,4 @@
-interface Props extends React.SVGProps<SVGSVGElement> {}
-
-export function IconChevron(props: Props) {
+export function IconChevron(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
