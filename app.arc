@@ -2,7 +2,7 @@
 weather-gear-ad92
 
 @aws
-runtime nodejs22.x
+runtime nodejs24.x
 timeout 15
 # concurrency 1
 # memory 1152
